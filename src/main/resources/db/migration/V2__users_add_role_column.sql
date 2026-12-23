@@ -1,0 +1,6 @@
+ALTER TABLE users 
+ADD COLUMN role VARCHAR(30) NOT NULL; 
+
+ALTER TABLE users
+ADD CONSTRAINT chk_users_role 
+CHECK (role IN ('USER', 'ADMIN'));
