@@ -1,5 +1,6 @@
 package com.doj0.jwt_based_auth.auth.service;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 import org.springframework.security.authentication.AuthenticationManager;
@@ -42,6 +43,15 @@ public class AuthService {
         if (userRepository.existsByEmail(email)) {
             throw new IllegalArgumentException(
                 "This email is already used"
+            );
+        }
+
+        int passwordByteLength = req.getPassword()
+            .getBytes(StandardCharsets.UTF_8).length;
+
+        if (passwordByteLength > 72) {
+            throw new IllegalArgumentException(
+                "Password must not exceed 72 bytes"
             );
         }
 

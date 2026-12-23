@@ -19,7 +19,7 @@ public class RegisterRequest {
 
     @NotBlank(message = "Password is required")
     @Size(min = 6, message = "Password must at least be 6 characters long")
-    @Size(max = 150, message = "Password must not exceed 150 characters")
+    @Size(max = 72, message = "Password must not exceed 150 characters")
     private String password; 
 
     @NotBlank(message = "First name is required")
