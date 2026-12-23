@@ -23,7 +23,7 @@ public class CustomUserDetails implements UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(
             new SimpleGrantedAuthority(
-                "Role_" + user.getRole().name()
+                "ROLE_" + user.getRole().name()
             )
         );
     }
