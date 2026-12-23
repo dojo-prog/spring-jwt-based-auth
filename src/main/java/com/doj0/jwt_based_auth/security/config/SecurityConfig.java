@@ -2,6 +2,7 @@ package com.doj0.jwt_based_auth.security.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -56,6 +57,22 @@ public class SecurityConfig {
             .addFilterBefore(
                 jwtAuthenticationFilter, 
                 UsernamePasswordAuthenticationFilter.class
+            )
+
+            .exceptionHandling(ex -> ex
+                .authenticationEntryPoint((req, res, e) -> 
+                    res.sendError(
+                        HttpStatus.UNAUTHORIZED.value(),
+                        "Authentication required"
+                    )
+                )
+
+                .accessDeniedHandler((req, res, e) -> 
+                    res.sendError(
+                        HttpStatus.FORBIDDEN.value(),
+                        "Access Denied"
+                    )
+                )
             );
 
         return http.build();
