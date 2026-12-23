@@ -64,16 +64,19 @@ public class AuthService {
     @Transactional
     public AuthResponse login(LoginRequest req) {
 
+        String email = req.getEmail().trim()
+            .toLowerCase(Locale.ROOT);
+
         authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(
-                req.getEmail(), 
+                email, 
                 req.getPassword()
             )
         );
 
         CustomUserDetails userDetails =
             (CustomUserDetails) userDetailsService.loadUserByUsername(
-                    req.getEmail()
+                    email
                 );
 
         return generateTokens(userDetails.getUser());
